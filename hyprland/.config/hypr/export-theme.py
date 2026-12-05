@@ -1,5 +1,5 @@
 import sys
-import regex
+import re as regex
 import os.path
 
 def main():

@@ -2,3 +2,5 @@
 export NAS_USER=
 export NAS_HOST=
 export NAS_PORT=
+# Auf 1 setzen, um Hyprland als optionale Session zu installieren (Arch only)
+# export INSTALL_HYPRLAND=1

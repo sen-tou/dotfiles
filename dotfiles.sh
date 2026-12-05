@@ -52,4 +52,11 @@ else
     echo "This system does not support package install. Skipping"
 fi
 
+# Optionaler Hyprland-Desktop: INSTALL_HYPRLAND=1 in ./config setzt ihn auf.
+# Installiert alle Pakete der hyprland/waybar/dunst-Konfigs und registriert
+# die Hyprland-Session im Display-Manager (siehe setup/pacman.hyprland.sh).
+if [ "${INSTALL_HYPRLAND:-0}" = "1" ]; then
+    ./setup/pacman.hyprland.sh
+fi
+
 ./stow.sh "$HOME" "$DIR"

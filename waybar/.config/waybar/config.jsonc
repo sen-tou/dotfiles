@@ -64,8 +64,6 @@
         },
         "actions": {
             "on-click-right": "mode",
-            "on-scroll-up": "tz_up",
-            "on-scroll-down": "tz_down",
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
         }
@@ -76,7 +74,8 @@
         "orientation": "horizontal"
     },
     "network": {
-        "interface": "enp6s0",
+        // no "interface" -> waybar auto-detects the default-route interface,
+        // works on any machine (set e.g. "e*" or "w*" to force a type)
         "format": "{ifname}",
         "format-wifi": "{essid} ({signalStrength}%) ",
         "format-ethernet": "{ipaddr}/{cidr} 󰈁",

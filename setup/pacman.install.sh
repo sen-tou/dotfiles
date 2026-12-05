@@ -110,4 +110,17 @@ if [[ ! -d "$home/.tmux/plugins/tpm/.git" ]]; then
         "$home/.tmux/plugins/tpm"
 fi
 
+# VSCode (code-oss nutzt Open VSX, offizielles code den MS Marketplace):
+# Blueberry-Banana-Theme installieren, das zum blueberry_banana.theme passt.
+# Die settings.json mit "workbench.colorTheme" kommt per stow aus dem
+# vscode/-Paket dieses Repos.
+for editor in code-oss code; do
+    if command -v "$editor" >/dev/null 2>&1; then
+        if ! "$editor" --list-extensions 2>/dev/null | grep -qix 'pshershov.blueberry-banana'; then
+            "$editor" --install-extension pshershov.blueberry-banana \
+                || echo "Warnung: Blueberry-Banana-Theme konnte nicht für $editor installiert werden."
+        fi
+    fi
+done
+
 printf '\nFertig. Melde dich ab und wieder an, damit die neue Shell und Docker-Gruppenmitgliedschaft greifen.\n'
