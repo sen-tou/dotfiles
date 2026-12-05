@@ -12,7 +12,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="cypher"
 
-export EDITOR=$(which zsh)
+export EDITOR=nvim
 export SYSTEMD_EDITOR=$EDITOR
 export VISUAL=$EDITOR
 export DISABLE_AUTO_TITLE="true"
@@ -21,14 +21,13 @@ export HISTFILE=~/.zsh_history
 export HISTSIZE=1000000
 export SAVEHIST=1000000
 export MANPAGER='nvim +Man!'
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+[ -z "$SSH_AUTH_SOCK" ] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 if [[ -n $SSH_CONNECTION ]]; then
-	export EDITOR='vim'
+	export EDITOR='nvim'
 else
 	export EDITOR='nvim'
 fi
 export TERMINAL='ghostty'
-export TERM=xterm-256color 
 
 setopt INC_APPEND_HISTORY
 setopt HIST_EXPIRE_DUPS_FIRST
