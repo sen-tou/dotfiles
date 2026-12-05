@@ -36,11 +36,27 @@ if ! command -v yay >/dev/null 2>&1; then
     )
 fi
 
+# Paketnamen ändern sich gelegentlich in den Repos (z.B. adw-gtk3 ->
+# adw-gtk-theme, ttf-caskaydia-cove-nerd-font -> ttf-cascadia-code-nerd):
+# ersten Namen nehmen, der im Repo oder AUR auffindbar ist.
+pick_pkg() {
+    local p
+    for p in "$@"; do
+        if pacman -Si "$p" >/dev/null 2>&1 || yay -Ss "^${p}\$" >/dev/null 2>&1; then
+            printf '%s' "$p"
+            return 0
+        fi
+    done
+    printf '%s' "$1"
+}
+GTK_THEME_PKG=$(pick_pkg adw-gtk-theme adw-gtk3)
+NERD_FONT_PKG=$(pick_pkg ttf-cascadia-code-nerd ttf-caskaydia-cove-nerd-font)
+
 # Pakete, die die dotfiles unter hyprland/, waybar/ und dunst/ voraussetzen:
 #   hyprland + ecosystem (idle/lock/paper), waybar, dunst, wofi (launcher),
 #   yazi (file manager, läuft im Terminal), hyprshot/slurp (screenshots),
 #   xdg-desktop-portal-hyprland (screen sharing), polkit-gnome (auth agent),
-#   qt6ct + adw-gtk3 (GTK/Qt theming), wireplumber (audio), brightnessctl,
+#   qt6ct + adw-gtk3-theme (GTK/Qt theming), wireplumber (audio), brightnessctl,
 #   playerctl (media keys), CaskaydiaCove Nerd Font, wl-clipboard, xdg-user-dirs
 yay -S --needed --noconfirm \
     hyprland \
@@ -60,12 +76,12 @@ yay -S --needed --noconfirm \
     xdg-desktop-portal-hyprland \
     polkit-gnome \
     qt6ct \
-    adw-gtk3 \
+    "$GTK_THEME_PKG" \
     wireplumber \
     pipewire-pulse \
     brightnessctl \
     playerctl \
-    ttf-caskaydia-cove-nerd-font \
+    "$NERD_FONT_PKG" \
     xdg-user-dirs
 
 # Screen-sharing portals als User-Services aktivieren (falls die Units existieren)
