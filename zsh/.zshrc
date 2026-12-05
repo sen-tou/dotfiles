@@ -57,6 +57,7 @@ plugins=(
 	zsh-autosuggestions
 	# never use the ssh-agent here as it will intefere with the 
 	# native ssh agent e.g. gnome-keyring agent
+	zsh-syntax-highlighting
 )
 
 # Plugin Options
@@ -81,5 +82,16 @@ alias gtp="gt push"
 alias gta="gt add"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 alias get_idf='. $HOME/esp/esp-idf/export.sh'
+alias cat='bat'
+alias grep='rg'
+alias find='fd'
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -la --icons --group-directories-first'
 
 . "$HOME/.local/bin/env"
+
+[ -f /usr/share/fzf/key-bindings.zsh ] && source /usr/share/fzf/key-bindings.zsh
+[ -f /usr/share/fzf/completion.zsh ] && source /usr/share/fzf/completion.zsh
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"

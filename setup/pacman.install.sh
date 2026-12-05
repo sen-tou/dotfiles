@@ -49,7 +49,11 @@ yay -S --needed --noconfirm \
     docker-compose \
     zsh \
     zoxide \
-    ghostty
+    ghostty \
+    starship \
+    direnv \
+    mise \
+    zsh-syntax-highlighting
 
 # sudo-Ticket kann nach der langen Installation abgelaufen sein
 sudo -v
@@ -92,6 +96,11 @@ fi
 if [[ ! -d "$zsh_custom/plugins/F-Sy-H/.git" ]]; then
     git clone https://github.com/z-shell/F-Sy-H.git \
         "$zsh_custom/plugins/F-Sy-H"
+fi
+
+if [[ ! -d "$zsh_custom/plugins/zsh-syntax-highlighting/.git" ]]; then
+    git clone https://github.com/zsh-users/zsh-syntax-highlighting \
+        "$zsh_custom/plugins/zsh-syntax-highlighting"
 fi
 
 # Tmux Plugin Manager
