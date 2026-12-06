@@ -1,8 +1,6 @@
-# Keybinds (hyprland.conf)
+# Keybinds (hyprland.lua)
 
-`$mainMod` = **SUPER** (Windows-Taste). Alle Angaben beziehen sich auf die `hyprland.conf` in diesem Verzeichnis.
-
-Hinweis: Hyprland >= 0.50 lädt `hyprland.lua` vorrangig vor `hyprland.conf`. Die vorhandene `hyprland.lua` ist der autogenerierte Beispiel-Config (gelbe Warnung!). Um die echte Config zu nutzen: `mv hyprland.lua hyprland.lua.example`.
+`$mainMod` = **SUPER** (Windows-Taste). Alle Angaben beziehen sich auf die `hyprland.lua` in diesem Verzeichnis (Hyprland >= 0.57 liest nur noch die Lua-Datei; `hyprland.conf` existiert nicht mehr).
 
 ## Apps & Fenster
 

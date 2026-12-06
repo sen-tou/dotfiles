@@ -12,9 +12,9 @@ local home = os.getenv("HOME")
 hl.monitor({ output = "",     mode = "preferred",     position = "auto",   scale = "auto" })
 hl.monitor({ output = "DP-3", mode = "2560x1440@59",  position = "0x0",    scale = 1 })
 hl.monitor({ output = "DP-1", mode = "2560x1440@164", position = "2560x0", scale = 1 })
--- Dritter Monitor (Philips PHL 1219): in Plasma scale 1.5, Modus preferred.
--- position auto = landet rechts von DP-1 (wie bisher 5120x0 in hyprland.conf)
-hl.monitor({ output = "HDMI-A-2", mode = "preferred", position = "auto", scale = 1.5 })
+-- Dritter Monitor (Philips PHL 1219): wie in Plasma scale 1, Modus preferred.
+-- position auto = landet rechts von DP-1
+hl.monitor({ output = "HDMI-A-2", mode = "preferred", position = "auto", scale = 1 })
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -30,6 +30,9 @@ local browser     = "chromium"
 -------------------
 
 hl.on("hyprland.start", function()
+    -- ksecretd zuerst, auf org.freedesktop.secrets warten: keyring/keytar (vibe, Code OSS)
+    -- brauchen den Secret Service auf dem Bus, sonst NoKeyring/OSKeyring-Fehler
+    hl.exec_cmd("sh -c 'ksecretd & for i in $(seq 1 50); do busctl --user status org.freedesktop.secrets >/dev/null 2>&1 && break; sleep 0.2; done'")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("dunst")
     hl.exec_cmd("waybar")
@@ -40,7 +43,6 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd("sleep 2 && " .. home .. "/.config/hypr/dynamic-wallpaper.sh")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-    hl.exec_cmd("ksecretd")
     hl.exec_cmd(home .. "/.config/plasma-workspace/env/10-ssh-add-key.sh")
 
     -- Screen-Sharing (xdg-desktop-portal) braucht diese Variablen in der

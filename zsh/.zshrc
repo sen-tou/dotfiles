@@ -22,7 +22,8 @@ export HISTSIZE=1000000
 export SAVEHIST=1000000
 export MANPAGER='nvim +Man!'
 if ! ssh-add -l >/dev/null 2>&1; then
-  sock=$(ls -t "$HOME"/.ssh/agent/s.* 2>/dev/null | head -n1)
+  socks=("$HOME"/.ssh/agent/s.*(N-om[1]))
+  sock=${socks[1]}
   [ -n "$sock" ] && export SSH_AUTH_SOCK="$sock"
 fi
 [ -z "$SSH_AUTH_SOCK" ] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
