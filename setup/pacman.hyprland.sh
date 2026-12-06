@@ -56,7 +56,9 @@ NERD_FONT_PKG=$(pick_pkg ttf-cascadia-code-nerd ttf-caskaydia-cove-nerd-font)
 #   hyprland + ecosystem (idle/lock/paper), waybar, dunst, wofi (launcher),
 #   yazi (file manager, läuft im Terminal), hyprshot/slurp (screenshots),
 #   xdg-desktop-portal-hyprland (screen sharing), polkit-gnome (auth agent),
-#   qt6ct + adw-gtk3-theme (GTK/Qt theming), wireplumber (audio), brightnessctl,
+#   qt6ct + adw-gtk3-theme (GTK/Qt theming), qt5-wayland/qt6-wayland (Qt-Apps
+#   nativ auf Wayland, laut https://wiki.hypr.land/useful-utilities/must-have/),
+#   wireplumber (audio), brightnessctl,
 #   playerctl (media keys), CaskaydiaCove Nerd Font, wl-clipboard, xdg-user-dirs
 yay -S --needed --noconfirm \
     hyprland \
@@ -76,6 +78,8 @@ yay -S --needed --noconfirm \
     xdg-desktop-portal-hyprland \
     polkit-gnome \
     qt6ct \
+    qt5-wayland \
+    qt6-wayland \
     "$GTK_THEME_PKG" \
     wireplumber \
     pipewire-pulse \
