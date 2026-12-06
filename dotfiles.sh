@@ -80,3 +80,8 @@ if [ -d "$SKILL_DIR" ]; then
     echo "Passphrase einmalig selbst eintragen (niemals durch den Agenten):"
     echo "  read -s pw; printf '%s' \"\$pw\" | secret-tool store --label='SSH key id_ed25519' ssh-key id_ed25519; unset pw"
 fi
+
+# pam_kwallet in die PAM-Stacks eintragen (Wallet-Autounlock beim Login) - idempotent
+if [ -f "$DIR/setup/pam-kwallet.sh" ]; then
+    "$DIR/setup/pam-kwallet.sh" || echo "Warnung: pam-kwallet.sh fehlgeschlagen (root-Rechte fehlen?)"
+fi
