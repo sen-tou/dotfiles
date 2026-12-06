@@ -66,9 +66,10 @@ in the session menu at login. Plasma/X11 stays the default session.
 
 Per-machine tweaks (only place that differs between machines):
 
-- `hyprland/.config/hypr/hyprland.conf` — the `monitor=` lines for named outputs;
-  the first line `monitor=,preferred,auto,auto` is a fallback that covers any
-  other machine. Workspace-to-monitor rules for unknown outputs are ignored.
+- `hyprland/.config/hypr/hyprland.lua` — the `hl.monitor(...)` entries for named
+  outputs (Hyprland >= 0.57 reads only the Lua config; `hyprland.conf` is ignored).
+  The first entry with `output = ""` is a fallback that covers any other machine
+  (e.g. the laptop). Workspace-to-monitor rules for unknown outputs are ignored.
 - waybar auto-detects the network interface; force one with `"interface": "e*"` if needed.
 
 ## Theming
