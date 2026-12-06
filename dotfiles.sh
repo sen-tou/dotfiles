@@ -12,12 +12,13 @@ set -e
 SSH_DIR="$HOME/.ssh"
 temp=$(realpath "$0")
 DIR="$(dirname "$temp")"
-# Load local config
-if [ -f "$DIR/config" ]; then 
+# Load local config (optional: ohne config wird nur der NAS-Teil übersprungen,
+# damit das Setup auf neuen Maschinen nicht komplett abbricht)
+if [ -f "$DIR/config" ]; then
     source "$DIR/config"
 else
-    echo "Please copy the config.skeleton to config and fill in the values"
-    exit 1
+    echo "Hinweis: keine $DIR/config gefunden - fahre mit Standardwerten fort (NAS-Setup wird übersprungen)."
+    NAS_HOST="" NAS_USER="" NAS_PORT=""
 fi
 
 # Echo a sudo rule for the user to a file in sudoers.d directory
@@ -32,15 +33,17 @@ mkdir -p "$SSH_DIR"
 chmod 0700 "$SSH_DIR"
 SSH_FILE="$SSH_DIR/config"
 touch "$SSH_FILE" && chmod 0600 "$SSH_FILE"
-HOST_STRING="Host $NAS_HOST"
-if ! grep -qF "$HOST_STRING" "$SSH_FILE"; then
-    tee -a "$SSH_FILE" <<EOF
-$HOST_STRING	
-    User=$NAS_USER 
+if [ -n "${NAS_HOST:-}" ]; then
+    HOST_STRING="Host $NAS_HOST"
+    if ! grep -qF "$HOST_STRING" "$SSH_FILE"; then
+        tee -a "$SSH_FILE" <<EOF
+$HOST_STRING
+    User=$NAS_USER
     Port=$NAS_PORT
-    StrictHostKeyChecking=no	
+    StrictHostKeyChecking=no
     UserKnownHostsFile=/dev/null
 EOF
+    fi
 fi
 
 cd "$DIR"
@@ -60,3 +63,16 @@ if [ "${INSTALL_HYPRLAND:-0}" = "1" ]; then
 fi
 
 ./stow.sh "$HOME" "$DIR"
+
+# SSH-Agent-Autologin via KWallet installieren, wenn das Skill im
+# vibe-config-Sibling-Repo vorhanden ist (Passphrase trägt der User selbst nach)
+PROJECTS_DIR="$(dirname "$DIR")"
+SKILL_DIR="$PROJECTS_DIR/vibe-config/.vibe/skills/ssh-agent-kwallet-autologin"
+if [ -d "$SKILL_DIR" ]; then
+    install -m 0755 "$SKILL_DIR/templates/ssh-askpass-kwallet.sh" "$HOME/.local/bin/ssh-askpass-kwallet"
+    mkdir -p "$HOME/.config/plasma-workspace/env"
+    install -m 0755 "$SKILL_DIR/templates/10-ssh-add-key.sh" "$HOME/.config/plasma-workspace/env/10-ssh-add-key.sh"
+    echo "ssh-agent-kwallet-autologin installiert."
+    echo "Passphrase einmalig selbst eintragen (niemals durch den Agenten):"
+    echo "  read -s pw; printf '%s' \"\$pw\" | secret-tool store --label='SSH key id_ed25519' ssh-key id_ed25519; unset pw"
+fi

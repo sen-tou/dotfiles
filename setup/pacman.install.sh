@@ -33,27 +33,44 @@ fi
 
 command -v yay >/dev/null 2>&1 || die "yay ist nach der Installation nicht verfügbar."
 
-# Pakete installieren
-yay -S --needed --noconfirm \
-    stow \
-    tmux \
-    keepassxc \
-    htop \
-    fzf \
-    wl-clipboard \
-    ttf-liberation-mono-nerd \
-    neovim \
-    ripgrep \
-    git-delta \
-    docker \
-    docker-compose \
-    zsh \
-    zoxide \
-    ghostty \
-    starship \
-    direnv \
-    mise \
-    zsh-syntax-highlighting
+# Paketnamen ändern sich gelegentlich in den Repos bzw. sind nicht auf jeder
+# Architektur verfügbar (ghostty z.B. nicht auf aarch64). pick_pkg nimmt den
+# ersten Namen, der im Repo oder AUR auffindbar ist.
+pick_pkg() {
+    local p
+    for p in "$@"; do
+        if pacman -Si "$p" >/dev/null 2>&1 || yay -Ss "^${p}\$" >/dev/null 2>&1; then
+            printf '%s' "$p"
+            return 0
+        fi
+    done
+    printf '%s' "$1"
+}
+
+# Kernpakete. ghostty ist absichtlich nicht dabei: fehlt es (z.B. aarch64),
+# bricht eine Sammelinstallation komplett ab und zsh & Co. fehlen dann auch.
+core_pkgs=(
+    stow tmux keepassxc htop fzf wl-clipboard ttf-liberation-mono-nerd
+    neovim ripgrep git-delta docker docker-compose zsh zoxide starship
+    direnv mise zsh-syntax-highlighting libsecret-tools kwallet-pam
+)
+if ! yay -S --needed --noconfirm "${core_pkgs[@]}"; then
+    printf 'Warnung: Sammelinstallation fehlgeschlagen, versuche Pakete einzeln...\n' >&2
+    for p in "${core_pkgs[@]}"; do
+        yay -S --needed --noconfirm "$p" || printf 'Warnung: %s nicht installiert\n' "$p" >&2
+    done
+fi
+
+# Terminal: ghostty bevorzugt, kitty als Fallback (hyprland.conf startet
+# ~/.local/bin/terminal, das zur Laufzeit das vorhandene Terminal wählt)
+terminal_pkg=$(pick_pkg ghostty kitty)
+yay -S --needed --noconfirm "$terminal_pkg" \
+    || die "Weder ghostty noch kitty verfügbar - bitte Terminal manuell installieren."
+
+# Nerd Font für ghostty/kitty/vscode (CaskaydiaCove Nerd Font)
+nerd_font_pkg=$(pick_pkg ttf-cascadia-code-nerd ttf-caskaydia-cove-nerd-font)
+yay -S --needed --noconfirm "$nerd_font_pkg" \
+    || printf 'Warnung: Nerd Font %s nicht gefunden\n' "$nerd_font_pkg" >&2
 
 # sudo-Ticket kann nach der langen Installation abgelaufen sein
 sudo -v

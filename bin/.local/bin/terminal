@@ -1,0 +1,11 @@
+#!/bin/sh
+# Terminal-Launcher: startet das erste verfügbare Terminal.
+# ghostty bevorzugt, auf Maschinen ohne nativen ghostty-Support (z.B. aarch64)
+# fällt er auf kitty zurück. hyprland.conf nutzt $terminal = ~/.local/bin/terminal.
+for t in ghostty kitty wezterm alacritty; do
+    if command -v "$t" >/dev/null 2>&1; then
+        exec "$t" "$@"
+    fi
+done
+echo "terminal: kein unterstütztes Terminal gefunden (ghostty/kitty/wezterm/alacritty)" >&2
+exit 1
