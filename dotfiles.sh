@@ -55,6 +55,10 @@ else
     echo "This system does not support package install. Skipping"
 fi
 
+# Netzwerk vereinheitlichen: nur NetworkManager aktiv (systemd-networkd stoppen
+# und deaktivieren), sshd aktivieren — idempotent, siehe setup/network-services.sh
+./setup/network-services.sh
+
 # Optionaler Hyprland-Desktop: INSTALL_HYPRLAND=1 in ./config setzt ihn auf.
 # Installiert alle Pakete der hyprland/waybar/dunst-Konfigs und registriert
 # die Hyprland-Session im Display-Manager (siehe setup/pacman.hyprland.sh).

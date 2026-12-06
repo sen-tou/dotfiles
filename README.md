@@ -19,6 +19,30 @@ I'll add more information as I please. **Please do not run this script without c
 3. `./dotfiles.sh` — installs base packages (pacman/yay), optionally Hyprland, stows all configs
 4. Reboot, log in. Done.
 
+## Network services (NetworkManager only)
+
+archinstall-based installs often enable **both** `systemd-networkd` and
+`NetworkManager`. Both then run DHCP on the same NIC, leaving two IPs and two
+equal-metric default routes on one interface — that shows up as flaky
+per-connection failures. This repo standardizes on **NetworkManager**: it
+integrates with Plasma (plasma-nm), handles Wi-Fi/VPN on laptops, and works
+unchanged under Hyprland (nm-applet is optional there; networking itself is a
+system service).
+
+`./dotfiles.sh` runs `setup/network-services.sh` on every machine; standalone:
+
+```sh
+./setup/network-services.sh
+```
+
+It installs `networkmanager` + `openssh`, enables NetworkManager and sshd,
+stops and disables all systemd-networkd units (sockets first, so
+socket-activation can't restart it), and adds `ufw allow 22` if ufw is active.
+Idempotent — safe on a fresh machine and on repeat runs. If `ip addr` still
+shows a second IP on the NIC right after running it (leftover lease from a
+previously running networkd), reboot once: with networkd disabled,
+NetworkManager is then the only DHCP client.
+
 ## Hyprland as optional desktop session
 
 Hyprland is **not** installed by default. To get it as a selectable session in the
