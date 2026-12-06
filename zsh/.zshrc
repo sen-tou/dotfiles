@@ -21,13 +21,17 @@ export HISTFILE=~/.zsh_history
 export HISTSIZE=1000000
 export SAVEHIST=1000000
 export MANPAGER='nvim +Man!'
+if ! ssh-add -l >/dev/null 2>&1; then
+  sock=$(ls -t "$HOME"/.ssh/agent/s.* 2>/dev/null | head -n1)
+  [ -n "$sock" ] && export SSH_AUTH_SOCK="$sock"
+fi
 [ -z "$SSH_AUTH_SOCK" ] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 if [[ -n $SSH_CONNECTION ]]; then
 	export EDITOR='nvim'
 else
 	export EDITOR='nvim'
 fi
-export TERMINAL='ghostty'
+export TERMINAL='kitty'
 
 setopt INC_APPEND_HISTORY
 setopt HIST_EXPIRE_DUPS_FIRST

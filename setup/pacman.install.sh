@@ -47,8 +47,9 @@ pick_pkg() {
     printf '%s' "$1"
 }
 
-# Kernpakete. ghostty ist absichtlich nicht dabei: fehlt es (z.B. aarch64),
-# bricht eine Sammelinstallation komplett ab und zsh & Co. fehlen dann auch.
+# Kernpakete. Das Terminal ist absichtlich nicht dabei: fehlt ein Paket
+# (z.B. ghostty auf aarch64), bricht eine Sammelinstallation komplett ab und
+# zsh & Co. fehlen dann auch.
 core_pkgs=(
     stow tmux keepassxc htop fzf wl-clipboard ttf-liberation-mono-nerd
     neovim ripgrep git-delta docker docker-compose zsh zoxide starship
@@ -61,13 +62,13 @@ if ! yay -S --needed --noconfirm "${core_pkgs[@]}"; then
     done
 fi
 
-# Terminal: ghostty bevorzugt, kitty als Fallback (hyprland.conf startet
+# Terminal: kitty bevorzugt, ghostty als Fallback (hyprland.conf startet
 # ~/.local/bin/terminal, das zur Laufzeit das vorhandene Terminal wählt)
-terminal_pkg=$(pick_pkg ghostty kitty)
+terminal_pkg=$(pick_pkg kitty ghostty)
 yay -S --needed --noconfirm "$terminal_pkg" \
-    || die "Weder ghostty noch kitty verfügbar - bitte Terminal manuell installieren."
+    || die "Weder kitty noch ghostty verfügbar - bitte Terminal manuell installieren."
 
-# Nerd Font für ghostty/kitty/vscode (CaskaydiaCove Nerd Font)
+# Nerd Font für kitty/vscode (CaskaydiaCove Nerd Font)
 nerd_font_pkg=$(pick_pkg ttf-cascadia-code-nerd ttf-caskaydia-cove-nerd-font)
 yay -S --needed --noconfirm "$nerd_font_pkg" \
     || printf 'Warnung: Nerd Font %s nicht gefunden\n' "$nerd_font_pkg" >&2

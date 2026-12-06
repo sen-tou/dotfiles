@@ -54,9 +54,9 @@ blueberry palette. It is sourced by `hyprland.conf` and `hyprlock.conf`, and
 `export-theme.py` (run `export-theme.sh` from the repo root) regenerates
 `colors.css` (CSS variables) and `waybar/.config/waybar/colors.css_waybar`.
 
-Ghostty uses its built-in `Banana Blueberry` theme (same palette; the explicit
-`background`/`palette` values in `ghostty/.config/ghostty/config` match it
-exactly). VSCode gets the matching **Blueberry Banana** theme
+Kitty uses the explicit `background`/`palette` values in
+`kitty/.config/kitty/kitty.conf`, which match the `Banana Blueberry` palette
+exactly. VSCode gets the matching **Blueberry Banana** theme
 (`pshershov.blueberry-banana`, installed by `setup/pacman.install.sh` for
 code-oss/code) plus `workbench.colorTheme` from the stowed `vscode/` package
 (`~/.config/Code - OSS/User/settings.json` / `~/.config/Code/User/settings.json`).
