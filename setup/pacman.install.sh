@@ -54,6 +54,7 @@ core_pkgs=(
     stow tmux keepassxc htop fzf wl-clipboard ttf-liberation-mono-nerd
     neovim ripgrep git-delta docker docker-compose zsh zoxide starship
     direnv mise zsh-syntax-highlighting libsecret-tools kwallet-pam
+    bat fd eza
 )
 if ! yay -S --needed --noconfirm "${core_pkgs[@]}"; then
     printf 'Warnung: Sammelinstallation fehlgeschlagen, versuche Pakete einzeln...\n' >&2
